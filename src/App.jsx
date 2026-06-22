@@ -1282,7 +1282,11 @@ function GerenciarCRM() {
         return validas.includes(v) ? v : 'Novo'
       }
 
-      const registros = rows
+      const normalizarTel = (t) => (t || '').toString().replace(/\D/g, '')
+      const normalizarEmail = (em) => (em || '').toString().trim().toLowerCase()
+
+      // Registros válidos vindos da planilha
+      const registrosBrutos = rows
         .filter(r => (r['Nome'] || '').toString().trim() !== '')
         .map(r => ({
           nome: (r['Nome'] || '').toString().trim(),
@@ -1296,14 +1300,50 @@ function GerenciarCRM() {
           observacoes: (r['Observacoes'] || r['Observações'] || '').toString().trim(),
         }))
 
-      if (registros.length === 0) {
+      if (registrosBrutos.length === 0) {
         showToast('Nenhum contato válido na planilha (coluna Nome vazia?)', 'error')
         return
       }
 
-      const { error } = await supabaseClient.from('crm_contatos').insert(registros)
+      // Buscar telefones e e-mails que já existem no banco
+      const { data: existentes } = await supabaseClient.from('crm_contatos').select('telefone, email')
+      const telExistentes = new Set((existentes || []).map(c => normalizarTel(c.telefone)).filter(Boolean))
+      const emailExistentes = new Set((existentes || []).map(c => normalizarEmail(c.email)).filter(Boolean))
+
+      // Conjuntos para detectar duplicatas DENTRO da própria planilha
+      const telVistos = new Set()
+      const emailVistos = new Set()
+
+      const novos = []
+      let ignorados = 0
+
+      for (const reg of registrosBrutos) {
+        const tel = normalizarTel(reg.telefone)
+        const email = normalizarEmail(reg.email)
+
+        const jaNoBanco = (tel && telExistentes.has(tel)) || (email && emailExistentes.has(email))
+        const jaNaPlanilha = (tel && telVistos.has(tel)) || (email && emailVistos.has(email))
+
+        if (jaNoBanco || jaNaPlanilha) {
+          ignorados++
+          continue
+        }
+
+        if (tel) telVistos.add(tel)
+        if (email) emailVistos.add(email)
+        novos.push(reg)
+      }
+
+      if (novos.length === 0) {
+        showToast(`Nenhum contato novo. ${ignorados} já existia(m).`, 'info')
+        if (fileRef.current) fileRef.current.value = ''
+        return
+      }
+
+      const { error } = await supabaseClient.from('crm_contatos').insert(novos)
       if (error) throw error
-      showToast(`${registros.length} contato(s) importado(s)!`, 'success')
+      const msgIgnorados = ignorados > 0 ? ` (${ignorados} ignorado(s) por já existir)` : ''
+      showToast(`${novos.length} contato(s) importado(s)!${msgIgnorados}`, 'success')
       carregar()
     } catch (err) {
       showToast('Erro ao importar: ' + err.message, 'error')
