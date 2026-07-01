@@ -1078,7 +1078,7 @@ footer {
 
 .sidebar-logout:hover { background: var(--vermelho); color: white; }
 
-.main-content { margin-left: 260px; flex: 1; padding: 40px; }
+.main-content { margin-left: 260px; flex: 1; padding: 40px; min-width: 0; overflow-x: hidden; }
 
 .page-header {
   display: flex;
@@ -1392,4 +1392,52 @@ footer {
   .main-content { margin-left: 0; padding: 20px; }
   .detalhes-sidebar { position: static; }
   .carrossel-main { height: 350px; }
+}
+
+/* ================== CRM - MELHORIAS ================== */
+
+/* Scrollbar estilizada das colunas do kanban */
+.crm-coluna-scroll::-webkit-scrollbar { width: 6px; }
+.crm-coluna-scroll::-webkit-scrollbar-track { background: transparent; }
+.crm-coluna-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 97, 0.3);
+  border-radius: 3px;
+}
+.crm-coluna-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 97, 0.6);
+}
+
+/* Scrollbar horizontal do kanban */
+.crm-kanban {
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,169,97,0.4) rgba(255,255,255,0.03);
+}
+.crm-kanban::-webkit-scrollbar { height: 10px; }
+.crm-kanban::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 5px; }
+.crm-kanban::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 97, 0.4);
+  border-radius: 5px;
+}
+.crm-kanban::-webkit-scrollbar-thumb:hover { background: rgba(201, 169, 97, 0.7); }
+
+/* Card do CRM: hover e botão excluir */
+.crm-card {
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.crm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.crm-card:active { cursor: grabbing; }
+
+/* Botão excluir aparece só no hover do card */
+.crm-card-del {
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+.crm-card:hover .crm-card-del { opacity: 1; }
+.crm-card-del:hover {
+  background: var(--vermelho) !important;
+  color: #fff !important;
 }
