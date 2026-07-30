@@ -90,7 +90,7 @@ export function DashboardCRM({ contatos }) {
       </div>
 
       {/* Grid de painéis */}
-      <div style={{display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:20}}>
+      <div className="crm-dashboard-grid" style={{display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:20}}>
 
         {/* Imóveis mais cotados */}
         <Painel titulo="🏠 Imóveis Mais Cotados" span={2}>

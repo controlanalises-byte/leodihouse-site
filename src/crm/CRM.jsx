@@ -176,9 +176,9 @@ export function GerenciarCRM() {
 
   return (
     <>
-      <div className="page-header">
+      <div className="page-header crm-page-header">
         <h1>CRM — <span>Funil de Vendas</span></h1>
-        <div style={{display:'flex', gap:10}}>
+        <div className="crm-header-actions" style={{display:'flex', gap:10}}>
           <input type="file" ref={fileRef} accept=".xlsx,.xls" onChange={importarExcel} style={{display:'none'}} />
           <button className="btn btn-outline" onClick={() => fileRef.current?.click()} style={{padding:'12px 20px', fontSize:12}}>📥 Importar Excel</button>
           <button className="btn btn-outline" onClick={exportarExcel} style={{padding:'12px 20px', fontSize:12}}>📤 Exportar Excel</button>
@@ -187,7 +187,7 @@ export function GerenciarCRM() {
       </div>
 
       {/* Barra de controles */}
-      <div style={{display:'flex', gap:15, marginBottom:25, flexWrap:'wrap', alignItems:'center'}}>
+      <div className="crm-controles" style={{display:'flex', gap:15, marginBottom:25, flexWrap:'wrap', alignItems:'center'}}>
         <input
           type="text" placeholder="🔍 Buscar por nome ou telefone..."
           value={busca} onChange={e => setBusca(e.target.value)}
@@ -198,7 +198,7 @@ export function GerenciarCRM() {
           <option value="">Todos os corretores</option>
           {corretores.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
-        <div style={{display:'flex', border:'1px solid var(--dourado)'}}>
+        <div className="crm-view-toggle" style={{display:'flex', border:'1px solid var(--dourado)'}}>
           <button onClick={() => setView('kanban')} style={{padding:'10px 18px', background: view==='kanban'?'var(--dourado)':'transparent', color: view==='kanban'?'var(--preto)':'var(--dourado)', border:'none', cursor:'pointer', fontFamily:'inherit', fontSize:12, fontWeight:600}}>KANBAN</button>
           <button onClick={() => setView('lista')} style={{padding:'10px 18px', background: view==='lista'?'var(--dourado)':'transparent', color: view==='lista'?'var(--preto)':'var(--dourado)', border:'none', cursor:'pointer', fontFamily:'inherit', fontSize:12, fontWeight:600}}>LISTA</button>
           <button onClick={() => setView('dashboard')} style={{padding:'10px 18px', background: view==='dashboard'?'var(--dourado)':'transparent', color: view==='dashboard'?'var(--preto)':'var(--dourado)', border:'none', cursor:'pointer', fontFamily:'inherit', fontSize:12, fontWeight:600}}>DASHBOARD</button>

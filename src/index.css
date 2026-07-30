@@ -1441,3 +1441,52 @@ footer {
   background: var(--vermelho) !important;
   color: #fff !important;
 }
+
+/* ---------- CRM: responsividade mobile ---------- */
+/* Os estilos do CRM sao inline (desktop). Media query nao alcanca inline style,
+   entao onde a propriedade ja existe inline usamos !important. */
+@media (max-width: 768px) {
+  /* 1. Header: titulo em cima, botoes embaixo */
+  .crm-page-header,
+  .loc-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .crm-page-header h1,
+  .loc-page-header h1 { font-size: 1.5rem; }
+  .crm-header-actions { width: 100%; flex-wrap: wrap; }
+  .crm-header-actions .btn {
+    flex: 1 1 140px;
+    text-align: center;
+    padding: 12px 10px !important;
+  }
+
+  /* 2. Barra de controles: tudo empilhado, 100% de largura */
+  .crm-controles {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  .crm-controles > * {
+    width: 100%;
+    flex: none !important;
+    min-width: 0 !important;
+  }
+  .crm-view-toggle { width: 100%; }
+  .crm-view-toggle button { flex: 1; padding: 12px 4px !important; }
+
+  /* 3. Dashboard: uma coluna so.
+     O span 1 e obrigatorio: um item com "span 2" num grid de 1 coluna
+     criaria uma coluna implicita e o layout continuaria com 2 colunas. */
+  .crm-dashboard-grid { grid-template-columns: 1fr !important; }
+  .crm-dashboard-grid > * { grid-column: span 1 !important; }
+
+  /* 4. Locacao: as 5 sub-abas quebram em duas por linha */
+  .loc-tabs { width: 100%; flex-wrap: wrap; }
+  .loc-tabs button {
+    flex: 1 1 40%;
+    padding: 12px 6px !important;
+    font-size: 11px !important;
+  }
+}

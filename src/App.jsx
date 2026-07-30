@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { supabaseClient } from './supabaseClient.js'
 import { Toast, showToast } from './toast.jsx'
 import { GerenciarCRM } from './crm/CRM.jsx'
+import { GerenciarLocacao } from './locacao/GerenciarLocacao.jsx'
 
 // ============== PLATAFORMAS ==============
 const PLATAFORMAS = [
@@ -587,6 +588,7 @@ function AdminPanel() {
             <li className={`sidebar-item ${page === 'imoveis' ? 'active' : ''}`} onClick={() => setPage('imoveis')}>🏠 Imóveis</li>
             <li className={`sidebar-item ${page === 'leads' ? 'active' : ''}`} onClick={() => setPage('leads')}>📋 Leads</li>
             <li className={`sidebar-item ${page === 'crm' ? 'active' : ''}`} onClick={() => setPage('crm')}>🎯 CRM</li>
+            <li className={`sidebar-item ${page === 'locacao' ? 'active' : ''}`} onClick={() => setPage('locacao')}>🏘️ Aluguéis</li>
             <li className={`sidebar-item ${page === 'textos' ? 'active' : ''}`} onClick={() => setPage('textos')}>✏️ Textos do Site</li>
             <li className={`sidebar-item ${page === 'contato' ? 'active' : ''}`} onClick={() => setPage('contato')}>📞 Contato</li>
           </ul>
@@ -597,6 +599,7 @@ function AdminPanel() {
           {page === 'imoveis' && <GerenciarImoveis />}
           {page === 'leads' && <GerenciarLeads />}
           {page === 'crm' && <GerenciarCRM />}
+          {page === 'locacao' && <GerenciarLocacao />}
           {page === 'textos' && <GerenciarTextos />}
           {page === 'contato' && <GerenciarContato />}
         </main>
