@@ -683,6 +683,24 @@ footer {
   font-size: 13px;
 }
 
+.footer-privacidade { color: var(--cinza); text-decoration: underline; }
+.footer-privacidade:hover { color: var(--dourado); }
+
+/* Política de Privacidade */
+.detalhes-page.privacidade-page { max-width: 900px; }
+.privacidade-titulo {
+  font-family: 'Georgia', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  margin: 10px 0 8px;
+}
+.privacidade-titulo span { color: var(--dourado); }
+.privacidade-atualizacao { color: var(--cinza); font-size: 14px; margin-bottom: 35px; }
+.privacidade-page .info-bloco p + p,
+.privacidade-page .info-bloco ul + p { margin-top: 12px; }
+.privacidade-page .info-bloco ul { color: #ccc; line-height: 1.8; padding-left: 22px; margin-top: 10px; }
+.privacidade-page .info-bloco a { color: var(--dourado); }
+
 .admin-link {
   position: fixed;
   bottom: 30px;

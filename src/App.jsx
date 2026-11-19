@@ -3,6 +3,7 @@ import { supabaseClient } from './supabaseClient.js'
 import { Toast, showToast } from './toast.jsx'
 import { GerenciarCRM } from './crm/CRM.jsx'
 import { GerenciarLocacao } from './locacao/GerenciarLocacao.jsx'
+import { Privacidade, RodapeLegal } from './Privacidade.jsx'
 
 // ============== PLATAFORMAS ==============
 const PLATAFORMAS = [
@@ -70,6 +71,9 @@ export default function App() {
       window.removeEventListener('hashchange', handleHash)
     }
   }, [])
+
+  // Página pública por caminho (não por hash), para ter URL fixa /privacidade
+  if (window.location.pathname.replace(/\/+$/, '') === '/privacidade') return <Privacidade Logo={Logo} />
 
   if (loading) return <div className="loading">Carregando...</div>
 
@@ -372,7 +376,10 @@ function PublicSite() {
             <a href="https://www.instagram.com/ldnegociosimobiliarios/" target="_blank">@ldnegociosimobiliarios</a>
           </div>
         </div>
-        <div className="footer-bottom">© 2026 Léo di House Negócios Imobiliários. Todos os direitos reservados.</div>
+        <div className="footer-bottom">
+          © 2026 Léo di House Negócios Imobiliários. Todos os direitos reservados.
+          {' · '}<a href="/privacidade" className="footer-privacidade">Política de Privacidade</a>
+        </div>
       </footer>
     </>
   )
@@ -531,6 +538,7 @@ function DetalhesImovel({ id }) {
       </div>
 
       <a href={`https://wa.me/${whatsapp}`} target="_blank" className="whatsapp-float">💬</a>
+      <RodapeLegal />
     </>
   )
 }
